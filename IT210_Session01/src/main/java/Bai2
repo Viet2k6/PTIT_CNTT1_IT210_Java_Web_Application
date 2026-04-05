@@ -1,0 +1,13 @@
+@Component
+public class PlaySession {
+    private double playTime = 0;
+
+    public void addTime(double time) {
+        this.playTime += time;
+    }
+}
+
+Nguyên nhân dẫn đến vấn đề tính nhầm tiền:
+- khi khai báo như code trên thì phạm vi của Bean PlaySession là singleton
+- Spring chỉ tạo duy nhất 1 instance PlaySession cho tất cả dùng chung
+- khi 2 máy cùng nạp thì nó chỉ dùng chung 1 object PlaySession, dẫn đến việc cộng dồn playTime của 2 máy vào cùng 1 instance

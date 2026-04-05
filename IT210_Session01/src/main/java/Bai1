@@ -1,0 +1,9 @@
+Đoạn code sai:
+ public RechargeService() {
+        this.gateway = new InternalPaymentGateway();
+ }
+
+  Đoạn code trên sai vì khởi tạo dependency trực tiếp trong constructor
+   - Theo nguyên lý IoC, dependency phải được khởi tạp bên ngoài và inject vào trong constructor
+   - RechargeService bị phụ thuộc cứng với InternalPaymentGateway, khi muốn thêm hay đổi thì phải sửa code
+   - Code mất đi tính linh hoạt để test và bảo trì

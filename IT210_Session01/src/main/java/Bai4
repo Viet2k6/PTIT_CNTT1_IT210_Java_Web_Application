@@ -1,0 +1,15 @@
+Constructor Injection và Field Injection
+
+   Tiêu chí	                      Constructor Injection	                       Field Injection
+Khởi tạo dependency	         Thông qua constructor	                   Dùng annotation trực tiếp vào field
+Tính rõ ràng	             Rõ ràng, bắt buộc phải có dependency	   Không rõ ràng, dễ bị thiếu
+Khả năng test	             Dễ test, có thể truyền mock	           Khó test hơn
+Tính an toàn	             Cao, tránh null	                       Dễ bị null nếu inject lỗi
+Khả năng mở rộng	         Tốt	                                   Kém hơn
+Tính linh hoạt	             Ít linh hoạt hơn Setter	               Linh hoạt nhưng khó kiểm soát
+
+Nên chọn Constructor Injection vì:
+- Đảm bảo dependency luôn được khởi tạo đầy đủ
+- Dễ test và bảo trì
+- An toàn hơn trong các hệ thống lớn
+- Phù hợp với yêu cầu xử lý lỗi như mất kết nối SMS

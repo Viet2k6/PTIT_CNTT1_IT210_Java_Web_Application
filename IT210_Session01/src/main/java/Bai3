@@ -1,0 +1,37 @@
+1. Input
+String username: tên người dùng
+String foodName: tên món ăn
+int quantity: số lượng
+double price: giá 1 món ăn
+
+2. Output
+Thành công: đặt món thành công
+Không đủ món: không đủ số lượng món ăn trong kho
+Không đủ tiền: tài khoản không đủ số dư
+Lỗi dữ liệu: số lượng không hợp lệ
+
+3. Thiết kế kiến trúc (Dependency Injection)
+OrderFoodService phụ thuộc vào:
+- InventoryRepository: dùng để kiểm tra và cập nhật số lượng món ăn trong kho
+- UserAccountRepository: dùng để kiểm tra số dư và trừ tiền tài khoản
+- Các Repository không được khởi tạo bằng từ khóa new trong Service
+- Các dependency được tiêm từ ApplicationContext vào OrderFoodService
+
+4. Xử lý bẫy dữ liệu
+TH1: nếu quantity <= 0 thì báo lỗi và dừng xử lý
+TH2: nếu số dư tài khoản <= 0 thì báo lỗi và không cho giao dịch
+TH3: nếu số lượng trong kho nhỏ hơn quantity thì báo không đủ món
+TH4: nếu xảy ra lỗi trong quá trình trừ tiền hoặc trừ kho thì thực hiện rollback transaction
+
+5. Luồng xử lý
+- Nhận request đặt món từ người dùng
+- Kiểm tra quantity > 0 nếu không hợp lệ thì trả về lỗi
+- Kiểm tra số lượng món trong kho nếu không đủ thì trả về thông báo không đủ món
+- Tính tổng tiền = price * quantity
+- Kiểm tra số dư tài khoản nếu không đủ thì trả về thông báo không đủ tiền
+- Bắt đầu transaction
+- Thực hiện trừ số lượng món trong kho
+- Thực hiện trừ tiền trong tài khoản
+- Nếu tất cả thành công thì commit transaction
+- Nếu có lỗi xảy ra thì rollback transaction
+- Trả về kết quả đặt món thành công
